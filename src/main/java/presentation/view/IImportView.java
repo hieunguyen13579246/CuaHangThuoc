@@ -42,6 +42,7 @@ public interface IImportView {
     // === Nha cung cap ===
     int getSelectedMaNCC();
     void setSupplierList(List<Supplier> suppliers);
+    void setSelectedMaNCC(int maNCC);
 
     // === Feedback ===
     void showInfo(String msg);

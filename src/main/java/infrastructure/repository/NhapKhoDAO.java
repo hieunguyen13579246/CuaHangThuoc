@@ -87,6 +87,24 @@ public class NhapKhoDAO {
     //  PUBLIC: Lay danh sach lo hang theo MaSP (cho ProductDetailDialog)
     // ================================================================
 
+    public int getLastSupplierForProduct(int maSP) {
+        String sql = "SELECT TOP 1 p.MaNCC " +
+                     "FROM LoHang l " +
+                     "JOIN PhieuNhap p ON l.MaPN = p.MaPN " +
+                     "WHERE l.MaSP = ? " +
+                     "ORDER BY p.NgayNhap DESC";
+        try (Connection conn = DatabaseHelper.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, maSP);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) return rs.getInt(1);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return -1;
+    }
+
     public List<domain.entity.Batch> getBatchesByMaSP(int maSP) {
         String sql = "SELECT l.MaLo, l.MaSP, l.SoLo, l.HanSuDung, l.SoLuong, l.GiaNhap, l.MaPN, " +
                      "ISNULL(n.TenNCC, N'---') AS TenNCC " +

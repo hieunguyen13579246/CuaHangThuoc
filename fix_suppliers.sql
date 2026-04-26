@@ -1,0 +1,10 @@
+UPDATE NhaCungCap SET TenNCC = N'Công ty Dược Hậu Giang (DHG Pharma)' WHERE MaNCC = 1;
+UPDATE NhaCungCap SET TenNCC = N'Traphaco' WHERE MaNCC = 2;
+UPDATE NhaCungCap SET TenNCC = N'Công ty Pymepharco' WHERE MaNCC = 3;
+UPDATE NhaCungCap SET TenNCC = N'Công ty Imexpharm' WHERE MaNCC = 4;
+UPDATE NhaCungCap SET TenNCC = N'Dược phẩm Sanofi Việt Nam' WHERE MaNCC = 5;
+UPDATE NhaCungCap SET TenNCC = N'GlaxoSmithKline (GSK) Việt Nam' WHERE MaNCC = 6;
+UPDATE NhaCungCap SET TenNCC = N'Abbott Việt Nam' WHERE MaNCC = 7;
+UPDATE NhaCungCap SET TenNCC = N'Công ty CP Dược Hà Tây (Hataphar)' WHERE MaNCC = 8;
+UPDATE NhaCungCap SET TenNCC = N'Dược phẩm Mediplantex' WHERE MaNCC = 9;
+UPDATE NhaCungCap SET TenNCC = N'Công ty CP Dược OPC' WHERE MaNCC = 10;

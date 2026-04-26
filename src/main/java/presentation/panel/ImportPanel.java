@@ -516,6 +516,17 @@ public class ImportPanel extends JPanel implements IImportView {
         }
     }
 
+    @Override
+    public void setSelectedMaNCC(int maNCC) {
+        for (int i = 0; i < cboNCC.getItemCount(); i++) {
+            SupplierItem item = cboNCC.getItemAt(i);
+            if (item != null && item.maNCC == maNCC) {
+                cboNCC.setSelectedIndex(i);
+                return;
+            }
+        }
+    }
+
     /** Wrapper cho JComboBox — hien ten, giu ma */
     private static class SupplierItem {
         final int maNCC;

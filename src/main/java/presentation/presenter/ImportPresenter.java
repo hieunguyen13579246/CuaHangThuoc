@@ -52,6 +52,11 @@ public class ImportPresenter {
         if (p == null) return;
         view.setDonViTinhText(p.getDonViTinh());
         view.setGiaBanText(p.getGiaBan() != null ? String.format("%,.0f", p.getGiaBan()) : "");
+        
+        int lastSupplierId = nhapKhoDAO.getLastSupplierForProduct(p.getMaSP());
+        if (lastSupplierId != -1) {
+            view.setSelectedMaNCC(lastSupplierId);
+        }
     }
 
 
