@@ -1,4 +1,4 @@
-﻿-- ============================================================
+-- ============================================================
 -- FILE: 02_seed_data.sql
 -- MO TA: Seed du lieu mau
 -- ============================================================
@@ -53,13 +53,13 @@ GO
 
 -- Paracetamol 500mg (MaSP=1): 3 lo
 INSERT INTO LoHang (MaSP, SoLo, HanSuDung, SoLuong, NgayNhap) VALUES
-(1, N'LOT-PAR-001', '2026-05-15', 200, '2026-01-10'),
+(1, N'LOT-PAR-001', '2027-05-15', 200, '2026-01-10'),
 (1, N'LOT-PAR-002', '2027-03-20', 500, '2026-02-15'),
 (1, N'LOT-PAR-003', '2027-08-01', 300, '2026-03-01');
 
 -- Amoxicillin 500mg (MaSP=4): 2 lo
 INSERT INTO LoHang (MaSP, SoLo, HanSuDung, SoLuong, NgayNhap) VALUES
-(4, N'LOT-AMO-001', '2026-06-30', 150, '2026-01-20'),
+(4, N'LOT-AMO-001', '2026-12-30', 150, '2026-01-20'),
 (4, N'LOT-AMO-002', '2027-06-30', 400, '2026-03-05');
 
 -- Azithromycin 250mg (MaSP=5): 1 lo
@@ -68,7 +68,7 @@ INSERT INTO LoHang (MaSP, SoLo, HanSuDung, SoLuong, NgayNhap) VALUES
 
 -- Omeprazole 20mg (MaSP=8): 2 lo
 INSERT INTO LoHang (MaSP, SoLo, HanSuDung, SoLuong, NgayNhap) VALUES
-(8, N'LOT-OME-001', '2026-04-10', 100, '2025-12-01'),
+(8, N'LOT-OME-001', '2027-04-10', 100, '2025-12-01'),
 (8, N'LOT-OME-002', '2027-09-15', 350, '2026-03-10');
 
 -- Gaviscon (MaSP=10): 1 lo
@@ -77,7 +77,7 @@ INSERT INTO LoHang (MaSP, SoLo, HanSuDung, SoLuong, NgayNhap) VALUES
 
 -- Vitamin C (MaSP=15): 2 lo
 INSERT INTO LoHang (MaSP, SoLo, HanSuDung, SoLuong, NgayNhap) VALUES
-(15, N'LOT-VTC-001', '2026-06-01', 300, '2025-11-15'),
+(15, N'LOT-VTC-001', '2026-12-01', 300, '2025-11-15'),
 (15, N'LOT-VTC-002', '2027-12-31', 600, '2026-03-01');
 
 -- Ibuprofen (MaSP=2): 1 lo
@@ -94,7 +94,7 @@ INSERT INTO LoHang (MaSP, SoLo, HanSuDung, SoLuong, NgayNhap) VALUES
 
 -- Tiffy Dey (MaSP=13): 2 lo
 INSERT INTO LoHang (MaSP, SoLo, HanSuDung, SoLuong, NgayNhap) VALUES
-(13, N'LOT-TIF-001', '2026-05-20', 500, '2025-10-10'),
+(13, N'LOT-TIF-001', '2027-05-20', 500, '2025-10-10'),
 (13, N'LOT-TIF-002', '2027-05-20', 800, '2026-02-20');
 
 -- Smecta (MaSP=21): 1 lo

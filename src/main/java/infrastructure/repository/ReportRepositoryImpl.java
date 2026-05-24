@@ -169,11 +169,11 @@ public class ReportRepositoryImpl implements IReportRepository {
         String sqlImport = "SELECT ISNULL(SUM(TongTien), 0) AS TotalImport FROM PhieuNhap pn WHERE " + dateFilterPN;
 
         // 3. Salary cost (from HR_Payroll — only confirmed payments)
-        String sqlSalary;
-        if (quarter <= 0 || quarter > 4) {
-            sqlSalary = "SELECT ISNULL(SUM(TongTien), 0) AS TotalSalary FROM HR_Payroll WHERE TrangThai = N'Đã thanh toán' AND YEAR(NgayThanhToan) = " + year;
-        } else {
-            sqlSalary = "SELECT ISNULL(SUM(TongTien), 0) AS TotalSalary FROM HR_Payroll WHERE TrangThai = N'Đã thanh toán' AND YEAR(NgayThanhToan) = " + year + " AND DATEPART(QUARTER, NgayThanhToan) = " + quarter;
+        String sqlSalary = "SELECT ISNULL(SUM(TongTien), 0) AS TotalSalary FROM HR_Payroll "
+                + "WHERE TrangThai = N'Đã thanh toán' AND YEAR(NgayThanhToan) = ?";
+        boolean filterSalaryByQuarter = quarter > 0 && quarter <= 4;
+        if (filterSalaryByQuarter) {
+            sqlSalary += " AND DATEPART(QUARTER, NgayThanhToan) = ?";
         }
 
         try (Connection conn = DatabaseHelper.getConnection()) {
@@ -194,9 +194,14 @@ public class ReportRepositoryImpl implements IReportRepository {
                  ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) totalImport = rs.getBigDecimal("TotalImport");
             }
-            try (PreparedStatement ps = conn.prepareStatement(sqlSalary);
-                 ResultSet rs = ps.executeQuery()) {
-                if (rs.next()) totalSalary = rs.getBigDecimal("TotalSalary");
+            try (PreparedStatement ps = conn.prepareStatement(sqlSalary)) {
+                ps.setInt(1, year);
+                if (filterSalaryByQuarter) {
+                    ps.setInt(2, quarter);
+                }
+                try (ResultSet rs = ps.executeQuery()) {
+                    if (rs.next()) totalSalary = rs.getBigDecimal("TotalSalary");
+                }
             }
 
             BigDecimal totalExpenses = totalImport.add(totalSalary);

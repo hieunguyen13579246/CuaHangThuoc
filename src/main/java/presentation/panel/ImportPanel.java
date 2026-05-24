@@ -371,7 +371,7 @@ public class ImportPanel extends JPanel implements IImportView {
         }
 
         if (matches.isEmpty()) {
-            JMenuItem noMatch = new JMenuItem("[Moi] " + txtTenSP.getText().trim());
+            JMenuItem noMatch = new JMenuItem("[Mới] " + txtTenSP.getText().trim());
             noMatch.setFont(new Font("Segoe UI", Font.ITALIC, 12));
             noMatch.setForeground(AppColors.SUCCESS);
             noMatch.setEnabled(false);

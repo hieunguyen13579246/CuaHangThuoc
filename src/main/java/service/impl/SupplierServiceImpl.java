@@ -76,7 +76,7 @@ public class SupplierServiceImpl implements ISupplierService {
 
     @Override
     public java.util.List<Object[]> getSupplierDetail(int maNCC) {
-        String sql = "SELECT MaNCC, TenNCC, SoDT, DiaChi, Email, TrangThai, NgayTao, " +
+        String sql = "SELECT MaNCC, TenNCC, SoDT, DiaChi, Email, TrangThai, " +
                 "(SELECT COUNT(*) FROM PhieuNhap WHERE MaNCC = n.MaNCC) AS SoPhieuNhap, " +
                 "(SELECT ISNULL(SUM(l.SoLuong), 0) FROM LoHang l JOIN PhieuNhap p ON l.MaPN = p.MaPN WHERE p.MaNCC = n.MaNCC) AS TongSoLuong " +
                 "FROM NhaCungCap n WHERE MaNCC = ?";
@@ -93,7 +93,9 @@ public class SupplierServiceImpl implements ISupplierService {
                     });
                 }
             }
-        } catch (java.sql.SQLException e) { e.printStackTrace(); }
+        } catch (java.sql.SQLException e) {
+            throw new RuntimeException("Lỗi truy vấn chi tiết nhà cung cấp", e);
+        }
         return result;
     }
 
@@ -125,7 +127,9 @@ public class SupplierServiceImpl implements ISupplierService {
                     });
                 }
             }
-        } catch (java.sql.SQLException e) { e.printStackTrace(); }
+        } catch (java.sql.SQLException e) {
+            throw new RuntimeException("Lỗi truy vấn phiếu nhập NCC", e);
+        }
         return result;
     }
 
@@ -154,7 +158,9 @@ public class SupplierServiceImpl implements ISupplierService {
                     });
                 }
             }
-        } catch (java.sql.SQLException e) { e.printStackTrace(); }
+        } catch (java.sql.SQLException e) {
+            throw new RuntimeException("Lỗi truy vấn lô hàng theo NCC", e);
+        }
         return result;
     }
 }

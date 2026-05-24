@@ -1,4 +1,4 @@
-﻿USE QuanLyCuaHangThuoc;
+USE QuanLyCuaHangThuoc;
 GO
 
 SET NOCOUNT ON;
@@ -58,77 +58,181 @@ GO
 ;WITH nums AS (
     SELECT TOP (60) ROW_NUMBER() OVER (ORDER BY (SELECT NULL)) AS n
     FROM sys.all_objects
+),
+RealNames AS (
+    SELECT rn, name FROM (VALUES
+    (1, N'Công ty CP Dược Hậu Giang (DHG)'),
+    (2, N'Công ty CP Traphaco'),
+    (3, N'Công ty CP Pymepharco'),
+    (4, N'Công ty CP Imexpharm'),
+    (5, N'Công ty TNHH Sanofi-Aventis Việt Nam'),
+    (6, N'Công ty TNHH GlaxoSmithKline (GSK) Việt Nam'),
+    (7, N'Công ty TNHH Abbott Healthcare Việt Nam'),
+    (8, N'Công ty CP Dược phẩm Hà Tây (Hataphar)'),
+    (9, N'Công ty CP Dược Trung ương Mediplantex'),
+    (10, N'Công ty CP Dược phẩm OPC'),
+    (11, N'Công ty CP Hóa - Dược phẩm Mekophar'),
+    (12, N'Công ty CP Dược phẩm Boston Việt Nam'),
+    (13, N'Công ty CP Dược phẩm Nam Hà'),
+    (14, N'Công ty CP Dược phẩm Vidipha'),
+    (15, N'Công ty CP Dược phẩm Pharmedic'),
+    (16, N'Công ty CP Dược phẩm Savipharm'),
+    (17, N'Công ty CP Xuất nhập khẩu Y tế Domesco'),
+    (18, N'Công ty TNHH Liên doanh Stellapharm'),
+    (19, N'Công ty CP TV.Pharm'),
+    (20, N'Công ty CP Dược phẩm Agimexpharm'),
+    (21, N'Công ty CP Dược phẩm Danapha'),
+    (22, N'Công ty CP Dược phẩm Tipharco'),
+    (23, N'Công ty CP Y Dược phẩm Vimedimex'),
+    (24, N'Công ty CP Dược phẩm CPC1 Trung ương'),
+    (25, N'Công ty CP Dược phẩm CODUPHA'),
+    (26, N'Công ty CP Dược phẩm Bến Tre (Bepharco)'),
+    (27, N'Công ty CP Dược phẩm Cửu Long (Pharimexco)'),
+    (28, N'Công ty CP Dược phẩm Vĩnh Phúc (Vinphaco)'),
+    (29, N'Công ty CP Dược phẩm Trang Thiết bị Y tế Bình Định (Bidiphar)'),
+    (30, N'Công ty CP Dược VTYT Hải Dương (HDPharma)'),
+    (31, N'Công ty TNHH Dược phẩm AstraZeneca Việt Nam'),
+    (32, N'Công ty TNHH Novartis Việt Nam'),
+    (33, N'Công ty TNHH Pfizer (Việt Nam)'),
+    (34, N'Công ty TNHH Roche Việt Nam'),
+    (35, N'Công ty TNHH MSD Việt Nam'),
+    (36, N'Công ty TNHH Bayer Việt Nam'),
+    (37, N'Công ty TNHH Johnson & Johnson Việt Nam'),
+    (38, N'Công ty TNHH Nipro Pharma Việt Nam'),
+    (39, N'Công ty CP Dược phẩm Eco (Eco Pharma)'),
+    (40, N'Công ty CP Dược phẩm Thái Minh'),
+    (41, N'Công ty TNHH Dược phẩm Nhất Nhất'),
+    (42, N'Công ty TNHH Dược phẩm Hoa Linh'),
+    (43, N'Công ty TNHH Dược phẩm Tâm Bình'),
+    (44, N'Công ty CP Nam Dược'),
+    (45, N'Công ty CP Sao Thái Dương'),
+    (46, N'Công ty TNHH Dược phẩm Phúc Hưng'),
+    (47, N'Công ty CP Dược phẩm Khương Lâm'),
+    (48, N'Công ty CP Dược phẩm Hoàng Giang'),
+    (49, N'Công ty CP Dược phẩm Gia Nguyễn'),
+    (50, N'Công ty CP Dược phẩm Việt Đức'),
+    (51, N'Công ty CP Dược phẩm Trung ương 3 (DP3)'),
+    (52, N'Công ty CP Dược phẩm CPC1 Hà Nội'),
+    (53, N'Công ty CP Dược phẩm Cát Lộc'),
+    (54, N'Công ty CP Dược phẩm Trường Thọ'),
+    (55, N'Công ty TNHH Dược phẩm Hưng Việt'),
+    (56, N'Công ty CP Dược phẩm Vạn Xuân'),
+    (57, N'Công ty CP Dược phẩm Vĩnh Quang'),
+    (58, N'Công ty CP Dược phẩm Trường Sơn'),
+    (59, N'Công ty TNHH Dược phẩm Việt Pháp'),
+    (60, N'Công ty CP Dược phẩm Ampharco U.S.A')
+    ) v(rn, name)
 )
 INSERT INTO NhaCungCap (TenNCC, SoDT, DiaChi, Email, TrangThai)
 SELECT
-    CONCAT(N'Nha cung cap ', n),
-    CONCAT('09', RIGHT(CONCAT('00000000', n * 137), 8)),
-    CONCAT(N'Dia chi NCC ', n),
-    CONCAT('ncc', n, '@example.com'),
+    COALESCE(r.name, CONCAT(N'Công ty Dược phẩm Liên doanh #', n.n)),
+    CONCAT('09', RIGHT(CONCAT('00000000', n.n * 137), 8)),
+    CONCAT(N'Địa chỉ ', COALESCE(r.name, CONCAT(N'NCC ', n.n))),
+    CONCAT('ncc', n.n, '@example.com'),
     1
-FROM nums
+FROM nums n
+LEFT JOIN RealNames r ON r.rn = n.n
 WHERE NOT EXISTS (
-    SELECT 1 FROM NhaCungCap x WHERE x.SoDT = CONCAT('09', RIGHT(CONCAT('00000000', nums.n * 137), 8))
+    SELECT 1 FROM NhaCungCap x WHERE x.SoDT = CONCAT('09', RIGHT(CONCAT('00000000', n.n * 137), 8))
 );
 GO
 
 -- 4) Add more products
+DECLARE @BRANDS TABLE (Id INT IDENTITY(1,1), Name NVARCHAR(100));
+DECLARE @VARIATIONS TABLE (Id INT IDENTITY(1,1), Name NVARCHAR(100));
+
+INSERT INTO @BRANDS (Name) VALUES
+(N'Paracetamol'), (N'Amoxicillin'), (N'Ibuprofen'), (N'Cefuroxime'), (N'Atorvastatin'), 
+(N'Metformin'), (N'Omeprazole'), (N'Esomeprazole'), (N'Salbutamol'), (N'Montelukast'), 
+(N'Cetirizine'), (N'Loratadine'), (N'Fexofenadine'), (N'Methylprednisolone'), (N'Diclofenac'), 
+(N'Meloxicam'), (N'Celecoxib'), (N'Glucosamine'), (N'Calcium D3'), (N'Vitamin C'), 
+(N'Ginkgo Biloba'), (N'Rotundin'), (N'Berberin'), (N'Smecta'), (N'Loperamide'), 
+(N'Domperidone'), (N'Aciclovir'), (N'Fluconazole'), (N'Clindamycin'), (N'Ciprofloxacin'), 
+(N'Azithromycin'), (N'Erythromycin'), (N'Metronidazole'), (N'Spironolactone'), (N'Furosemide'), 
+(N'Amlodipine'), (N'Losartan'), (N'Valsartan'), (N'Enalapril'), (N'Captopril');
+
+INSERT INTO @VARIATIONS (Name) VALUES
+(N'500mg (Hộp 3 vỉ x 10 viên)'),
+(N'250mg (Hộp 10 vỉ x 10 viên)'),
+(N'100mg (Hộp 3 vỉ x 10 viên)'),
+(N'10mg (Hộp 30 viên)'),
+(N'20mg (Hộp 30 viên)'),
+(N'40mg (Hộp 30 viên)');
+
+DECLARE @BrandCount INT = 40;
+DECLARE @VarCount INT = 6;
+
 ;WITH nums AS (
     SELECT TOP (240) ROW_NUMBER() OVER (ORDER BY (SELECT NULL)) AS n
     FROM sys.all_objects a CROSS JOIN sys.all_objects b
+),
+generated AS (
+    SELECT 
+        nums.n,
+        CONCAT(B.Name, N' ', V.Name) AS TenSP
+    FROM nums
+    JOIN @BRANDS B ON B.Id = ((nums.n - 1) % @BrandCount) + 1
+    JOIN @VARIATIONS V ON V.Id = (((nums.n - 1) / @BrandCount) % @VarCount) + 1
 )
 INSERT INTO SanPham (TenSP, DonViTinh, GiaBan, GiaBanSi, TrangThai)
 SELECT
-    CONCAT(N'Thuoc tong hop ', n),
-    CHOOSE(((n - 1) % 4) + 1, N'Hop', N'Vien', N'Chai', N'Vỉ'),
-    CAST(25000 + (n * 1300 % 320000) AS DECIMAL(18,0)),
-    CAST((25000 + (n * 1300 % 320000)) * 0.92 AS DECIMAL(18,0)),
+    g.TenSP,
+    CHOOSE(((g.n - 1) % 4) + 1, N'Hop', N'Vien', N'Chai', N'Vỉ'),
+    CAST(25000 + (g.n * 1300 % 320000) AS DECIMAL(18,0)),
+    CAST((25000 + (g.n * 1300 % 320000)) * 0.92 AS DECIMAL(18,0)),
     1
-FROM nums
+FROM generated g
 WHERE NOT EXISTS (
-    SELECT 1 FROM SanPham sp WHERE sp.TenSP = CONCAT(N'Thuoc tong hop ', nums.n)
-);
-GO
-
--- 5) Add users per branch (1 manager + 3 staff each)
-DECLARE @DefaultPassword NVARCHAR(255) = N'123456';
-
-;WITH b AS (
-    SELECT MaCN, MaCNCode, ROW_NUMBER() OVER (ORDER BY MaCN) AS rn
-    FROM ChiNhanh
-),
-roleNums AS (
-    SELECT v.rn AS roleIdx, v.roleName
-    FROM (VALUES (1, N'Admin'), (2, N'NhanVien'), (3, N'NhanVien'), (4, N'NhanVien')) v(rn, roleName)
-)
-INSERT INTO NguoiDung (TenDangNhap, MatKhau, HoTen, VaiTro, TrangThai, MaCN)
-SELECT
-    LOWER(CONCAT(N'user_', REPLACE(b.MaCNCode, N'-', N''), N'_', roleNums.roleIdx)),
-    @DefaultPassword,
-    CONCAT(N'Nhan su ', b.MaCNCode, N' #', roleNums.roleIdx),
-    roleNums.roleName,
-    1,
-    b.MaCN
-FROM b
-CROSS JOIN roleNums
-WHERE NOT EXISTS (
-    SELECT 1 FROM NguoiDung u
-    WHERE u.TenDangNhap = LOWER(CONCAT(N'user_', REPLACE(b.MaCNCode, N'-', N''), N'_', roleNums.roleIdx))
+    SELECT 1 FROM SanPham sp WHERE sp.TenSP = g.TenSP
 );
 GO
 
 -- 6) Add customers
+DECLARE @HOS TABLE (Id INT IDENTITY(1,1), Name NVARCHAR(50));
+DECLARE @DEMS TABLE (Id INT IDENTITY(1,1), Name NVARCHAR(50));
+DECLARE @TENS TABLE (Id INT IDENTITY(1,1), Name NVARCHAR(50));
+
+INSERT INTO @HOS (Name) VALUES 
+(N'Nguyễn'), (N'Trần'), (N'Lê'), (N'Phạm'), (N'Hoàng'), (N'Huỳnh'), (N'Phan'), (N'Vũ'), 
+(N'Võ'), (N'Đặng'), (N'Bùi'), (N'Đỗ'), (N'Hồ'), (N'Ngô'), (N'Dương'), (N'Lý');
+
+INSERT INTO @DEMS (Name) VALUES 
+(N'Văn'), (N'Thị'), (N'Thanh'), (N'Minh'), (N'Đức'), (N'Hữu'), (N'Ngọc'), (N'Khánh'), 
+(N'Anh'), (N'Quốc'), (N'Như'), (N'Tuyết'), (N'Hồng'), (N'Xuân'), (N'Phương'), (N'Hoàng'), 
+(N'Gia'), (N'Mỹ'), (N'Cát'), (N'Nhật');
+
+INSERT INTO @TENS (Name) VALUES 
+(N'Anh'), (N'Bình'), (N'Chi'), (N'Dũng'), (N'Đạt'), (N'Hà'), (N'Hương'), (N'Hùng'), 
+(N'Huy'), (N'Khanh'), (N'Khánh'), (N'Lan'), (N'Linh'), (N'Lâm'), (N'Mai'), (N'Minh'), 
+(N'Nam'), (N'Ngọc'), (N'Oanh'), (N'Phong'), (N'Phương'), (N'Quân'), (N'Quỳnh'), (N'Sơn'), 
+(N'Thảo'), (N'Thành'), (N'Trang'), (N'Trinh'), (N'Trung'), (N'Tuấn'), (N'Vân'), (N'Việt'), 
+(N'Vy'), (N'Yến'), (N'Thư'), (N'Huyền'), (N'Phúc'), (N'Long'), (N'Tiến'), (N'Duy');
+
+DECLARE @HoCount INT = 16;
+DECLARE @DemCount INT = 20;
+DECLARE @TenCount INT = 40;
+
 ;WITH nums AS (
     SELECT TOP (12000) ROW_NUMBER() OVER (ORDER BY (SELECT NULL)) AS n
     FROM sys.all_objects a CROSS JOIN sys.all_objects b
+),
+generated AS (
+    SELECT 
+        nums.n,
+        CONCAT('08', RIGHT(CONCAT('00000000', nums.n * 97), 8)) AS SoDT,
+        CONCAT(H.Name, N' ', D.Name, N' ', T.Name) AS TenKH
+    FROM nums
+    JOIN @HOS H ON H.Id = ((nums.n - 1) % @HoCount) + 1
+    JOIN @DEMS D ON D.Id = (((nums.n - 1) / @HoCount) % @DemCount) + 1
+    JOIN @TENS T ON T.Id = (((nums.n - 1) / (@HoCount * @DemCount)) % @TenCount) + 1
 )
 INSERT INTO KhachHang (SoDT, TenKH)
 SELECT
-    CONCAT('08', RIGHT(CONCAT('00000000', n * 97), 8)),
-    CONCAT(N'Khach hang ', n)
-FROM nums
+    g.SoDT,
+    g.TenKH
+FROM generated g
 WHERE NOT EXISTS (
-    SELECT 1 FROM KhachHang kh WHERE kh.SoDT = CONCAT('08', RIGHT(CONCAT('00000000', nums.n * 97), 8))
+    SELECT 1 FROM KhachHang kh WHERE kh.SoDT = g.SoDT
 );
 GO
 
@@ -146,7 +250,7 @@ pickSupplier AS (
     SELECT MaNCC, ROW_NUMBER() OVER (ORDER BY MaNCC) AS rn FROM NhaCungCap WHERE TrangThai = 1
 ),
 pickUser AS (
-    SELECT MaND, MaCN, ROW_NUMBER() OVER (PARTITION BY MaCN ORDER BY MaND) AS rn FROM NguoiDung WHERE TrangThai = 1
+    SELECT MaND, ROW_NUMBER() OVER (ORDER BY MaND) AS rn FROM NguoiDung WHERE TrangThai = 1
 ),
 pickProduct AS (
     SELECT MaSP, ROW_NUMBER() OVER (ORDER BY MaSP) AS rn FROM SanPham WHERE TrangThai = 1
@@ -162,7 +266,7 @@ SELECT
 FROM nums n
 JOIN pickBranch b ON b.rn = ((n.n - 1) % (SELECT COUNT(*) FROM pickBranch)) + 1
 JOIN pickSupplier s ON s.rn = ((n.n - 1) % (SELECT COUNT(*) FROM pickSupplier)) + 1
-JOIN pickUser u ON u.MaCN = b.MaCN AND u.rn = 1;
+JOIN pickUser u ON u.rn = ((n.n - 1) % (SELECT COUNT(*) FROM pickUser)) + 1;
 GO
 
 ;WITH src AS (
@@ -179,7 +283,14 @@ GO
 )
 INSERT INTO LoHang (MaSP, SoLo, HanSuDung, SoLuong, NgayNhap, MaPN, GiaNhap)
 SELECT
-    s.MaSP, s.SoLo, s.HanSuDung, s.SoLuong, GETDATE(), s.MaPN, s.GiaNhap
+    s.MaSP, s.SoLo, 
+    CASE WHEN s.HanSuDung <= GETDATE() 
+              THEN DATEADD(year, 2027 - YEAR(s.HanSuDung), s.HanSuDung)
+         WHEN YEAR(s.HanSuDung) = 2026 AND s.HanSuDung < '2026-12-01'
+              THEN DATEFROMPARTS(2026, 12, DAY(s.HanSuDung))
+         ELSE s.HanSuDung 
+    END AS HanSuDung, 
+    s.SoLuong, GETDATE(), s.MaPN, s.GiaNhap
 FROM src s
 WHERE NOT EXISTS (SELECT 1 FROM LoHang l WHERE l.SoLo = s.SoLo);
 GO
@@ -236,8 +347,8 @@ DECLARE @InvoiceCount INT = 48000;
 customers AS (
     SELECT MaKH, ROW_NUMBER() OVER (ORDER BY MaKH) AS rn FROM KhachHang
 ),
-usersByBranch AS (
-    SELECT MaND, MaCN, ROW_NUMBER() OVER (PARTITION BY MaCN ORDER BY MaND) AS rn
+users AS (
+    SELECT MaND, ROW_NUMBER() OVER (ORDER BY MaND) AS rn
     FROM NguoiDung WHERE TrangThai = 1
 ),
 branches AS (
@@ -264,7 +375,7 @@ SELECT
     b.MaCN
 FROM nums n
 JOIN branches b ON b.rn = ((n.n - 1) % (SELECT COUNT(*) FROM branches)) + 1
-JOIN usersByBranch u ON u.MaCN = b.MaCN AND u.rn = 1
+JOIN users u ON u.rn = ((n.n - 1) % (SELECT COUNT(*) FROM users)) + 1
 JOIN customers c ON c.rn = ((n.n - 1) % (SELECT COUNT(*) FROM customers)) + 1;
 GO
 
@@ -276,31 +387,54 @@ GO
 lineNums AS (
     SELECT v.i FROM (VALUES (1),(2),(3),(4)) v(i)
 ),
+invoiceLines AS (
+    SELECT 
+        h.MaHD,
+        ABS(CHECKSUM(NEWID())) AS RandVal
+    FROM newHD h
+    CROSS JOIN lineNums ln
+    WHERE ln.i <= (1 + ABS(CHECKSUM(NEWID())) % 3)
+),
 products AS (
-    SELECT TOP (260) MaSP, GiaBan, ROW_NUMBER() OVER (ORDER BY MaSP) AS rn
-    FROM SanPham WHERE TrangThai = 1 ORDER BY MaSP
+    SELECT MaSP, GiaBan, ROW_NUMBER() OVER (ORDER BY MaSP) AS rn
+    FROM SanPham WHERE TrangThai = 1
+),
+selectedProducts AS (
+    SELECT 
+        il.MaHD,
+        p.MaSP,
+        p.GiaBan,
+        ABS(CHECKSUM(NEWID())) AS LotRandVal
+    FROM invoiceLines il
+    CROSS APPLY (
+        SELECT TOP 1 MaSP, GiaBan
+        FROM products 
+        WHERE rn = (il.RandVal % (SELECT COUNT(*) FROM products)) + 1
+    ) p
+),
+finalLines AS (
+    SELECT
+        sp.MaHD,
+        lot.MaLo,
+        sp.MaSP,
+        qty.SoLuong,
+        sp.GiaBan,
+        lot.GiaNhap,
+        sp.GiaBan * qty.SoLuong AS ThanhTien
+    FROM selectedProducts sp
+    CROSS APPLY (
+        SELECT TOP 1 l.MaLo, l.GiaNhap
+        FROM LoHang l
+        WHERE l.MaSP = sp.MaSP
+        ORDER BY NEWID()
+    ) lot
+    CROSS APPLY (
+        SELECT 1 + (sp.LotRandVal % 6) AS SoLuong
+    ) qty
 )
 INSERT INTO ChiTietHoaDon (MaHD, MaLo, MaSP, SoLuong, DonGia, GiaVon, ThanhTien)
-SELECT
-    h.MaHD,
-    lot.MaLo,
-    p.MaSP,
-    qty.SoLuong,
-    p.GiaBan,
-    lot.GiaNhap,
-    p.GiaBan * qty.SoLuong
-FROM newHD h
-JOIN lineNums ln ON ln.i <= (1 + ABS(CHECKSUM(NEWID())) % 3)
-JOIN products p ON p.rn = ((ABS(CHECKSUM(NEWID())) % (SELECT COUNT(*) FROM products)) + 1)
-CROSS APPLY (
-    SELECT TOP 1 l.MaLo, l.GiaNhap
-    FROM LoHang l
-    WHERE l.MaSP = p.MaSP
-    ORDER BY NEWID()
-) lot
-CROSS APPLY (
-    SELECT 1 + ABS(CHECKSUM(NEWID())) % 6 AS SoLuong
-) qty;
+SELECT MaHD, MaLo, MaSP, SoLuong, GiaBan, GiaNhap, ThanhTien
+FROM finalLines;
 GO
 
 UPDATE hd

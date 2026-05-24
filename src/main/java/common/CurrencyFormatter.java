@@ -13,7 +13,7 @@ public class CurrencyFormatter {
     private static final DecimalFormat formatter;
 
     static {
-        DecimalFormatSymbols symbols = new DecimalFormatSymbols(new Locale("vi", "VN"));
+        DecimalFormatSymbols symbols = new DecimalFormatSymbols(Locale.forLanguageTag("vi-VN"));
         symbols.setGroupingSeparator(',');
         formatter = new DecimalFormat("#,### ₫", symbols);
     }

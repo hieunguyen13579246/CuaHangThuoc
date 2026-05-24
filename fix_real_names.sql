@@ -1,4 +1,4 @@
-﻿
+
 USE QuanLyCuaHangThuoc;
 SET QUOTED_IDENTIFIER ON;
 SET ANSI_NULLS ON;
@@ -75,7 +75,7 @@ INSERT INTO @RealNames (Name) VALUES
 (N'Paracetamol 500mg (Domesco)'),
 (N'Rowachol (Trị sỏi mật)'),
 (N'Siro ho Bạch Long Thủy'),
-(N'Thốc say tàu xe (Ariel)'),
+(N'Thuốc say tàu xe (Ariel)'),
 (N'Vitamin 3B (B1, B6, B12)'),
 (N'Kem bôi Trangala'),
 (N'Mentholatum (Kem bôi côn trùng cắn)');

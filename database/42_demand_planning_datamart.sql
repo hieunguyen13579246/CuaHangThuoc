@@ -1,4 +1,4 @@
-﻿USE QuanLyCuaHangThuoc;
+USE QuanLyCuaHangThuoc;
 GO
 
 -- ============================================================
@@ -274,6 +274,16 @@ BEGIN
     SET @FromDate = ISNULL(@FromDate, DATEADD(DAY, -120, CAST(GETDATE() AS DATE)));
     SET @ToDate = ISNULL(@ToDate, CAST(GETDATE() AS DATE));
 
+    -- Sync regions first
+    MERGE DimRegion AS target
+    USING (
+        SELECT DISTINCT MaVung, CONCAT(N'Vùng ', MaVung) AS TenVung
+        FROM ChiNhanh
+    ) AS src
+    ON target.MaVung = src.MaVung
+    WHEN MATCHED THEN UPDATE SET target.TenVung = src.TenVung
+    WHEN NOT MATCHED THEN INSERT (MaVung, TenVung) VALUES (src.MaVung, src.TenVung);
+
     ;WITH d AS (
         SELECT @FromDate AS d
         UNION ALL
@@ -444,9 +454,10 @@ BEGIN
         GROUP BY df.MaSP, df.MaCN
     ),
     stock AS (
-        SELECT MaSP, SUM(SoLuong) AS CurrentStock
-        FROM LoHang
-        GROUP BY MaSP
+        SELECT lh.MaSP, pn.MaCN, SUM(lh.SoLuong) AS CurrentStock
+        FROM LoHang lh
+        JOIN PhieuNhap pn ON pn.MaPN = lh.MaPN
+        GROUP BY lh.MaSP, pn.MaCN
     ),
     pol AS (
         SELECT
@@ -473,7 +484,7 @@ BEGIN
         N'PO',
         N'NEW'
     FROM agg a
-    LEFT JOIN stock s ON s.MaSP = a.MaSP
+    LEFT JOIN stock s ON s.MaSP = a.MaSP AND s.MaCN = a.MaCN
     LEFT JOIN pol p ON p.MaSP = a.MaSP AND p.MaCN = a.MaCN
     WHERE CAST(CEILING(a.ForecastQtyWindow + ISNULL(p.SafetyStock, 0)) AS INT) > ISNULL(s.CurrentStock, 0);
 
@@ -494,6 +505,7 @@ BEGIN
                  ELSE 0 END AS SurplusQty
         FROM InventoryPolicy p
         JOIN LoHang lh ON lh.MaSP = p.MaSP
+        JOIN PhieuNhap pn ON pn.MaPN = lh.MaPN AND pn.MaCN = p.MaCN
         WHERE p.IsActive = 1
         GROUP BY p.MaSP, p.MaCN, p.ReorderPoint, p.SafetyStock
         HAVING CASE WHEN SUM(lh.SoLuong) - (p.ReorderPoint + p.SafetyStock) > 0

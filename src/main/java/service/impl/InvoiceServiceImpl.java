@@ -101,7 +101,9 @@ public class InvoiceServiceImpl implements IInvoiceService {
                     }
                 }
             }
-        } catch (java.sql.SQLException e) { e.printStackTrace(); }
+        } catch (java.sql.SQLException e) {
+            throw new RuntimeException("Lỗi truy vấn dữ liệu trả hàng", e);
+        }
         return result;
     }
 

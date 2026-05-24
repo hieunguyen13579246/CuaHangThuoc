@@ -19,11 +19,11 @@ public class DatabaseHelper {
     static {
         try {
             Properties props = new Properties();
-            InputStream is = DatabaseHelper.class.getClassLoader()
-                    .getResourceAsStream("application.properties");
-            if (is != null) {
-                props.load(is);
-                is.close();
+            try (InputStream is = DatabaseHelper.class.getClassLoader()
+                    .getResourceAsStream("application.properties")) {
+                if (is != null) {
+                    props.load(is);
+                }
             }
 
             String jdbcUrl = envOrProperty(props, "db.url", "DB_URL", "MEPHAR_DB_URL");
