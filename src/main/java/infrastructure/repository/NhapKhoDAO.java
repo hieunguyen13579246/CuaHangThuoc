@@ -298,10 +298,10 @@ public class NhapKhoDAO {
         }
     }
 
-    /** ★ Tính TongTien bằng SQL — GiaNhap = tổng tiền dòng (KHÔNG nhân SL) */
+    /** ★ Tính TongTien bằng SQL — GiaNhap = đơn giá, TongTien = SUM(GiaNhap * SoLuong) */
     private void updatePhieuNhapTotal(Connection conn, int maPN) throws SQLException {
         String sql = "UPDATE PhieuNhap SET TongTien = " +
-                     "(SELECT ISNULL(SUM(GiaNhap), 0) FROM LoHang WHERE MaPN = ?) " +
+                     "(SELECT ISNULL(SUM(GiaNhap * SoLuong), 0) FROM LoHang WHERE MaPN = ?) " +
                      "WHERE MaPN = ?";
         try (PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, maPN);

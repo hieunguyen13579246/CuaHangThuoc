@@ -71,7 +71,7 @@ if ($env:MEPHAR_RUN_DB_MIGRATION -eq "1") {
 
 Set-Location $root
 Write-Host ">>> Dang bien dich va mo ung dung..." -ForegroundColor Cyan
-Write-Host "    Dang nhap mau: admin / admin123  |  nhan vien: nhanvien01 / nv123" -ForegroundColor DarkGray
+Write-Host "    Dang nhap mau: admin / admin123  |  nhan vien: nhanvien01 / nv123 | admin01 / 123456" -ForegroundColor DarkGray
 $env:MAVEN_OPTS = "-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8"
 mvn compile exec:java "-Dexec.mainClass=App"
 if ($LASTEXITCODE -ne 0) {

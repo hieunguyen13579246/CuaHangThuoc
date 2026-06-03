@@ -641,12 +641,15 @@ public class ImportPanel extends JPanel implements IImportView {
                         String raw = field.getText().replace(",", "").replace(".", "").trim();
                         if (raw.isEmpty()) { updating = false; return; }
                         long val = Long.parseLong(raw);
-                        int pos = field.getCaretPosition();
-                        int oldLen = field.getText().length();
-                        field.setText(String.format("%,d", val));
-                        int newLen = field.getText().length();
-                        int newPos = Math.max(0, Math.min(pos + (newLen - oldLen), newLen));
-                        field.setCaretPosition(newPos);
+                        String formatted = String.format("%,d", val);
+                        if (!field.getText().equals(formatted)) {
+                            int pos = field.getCaretPosition();
+                            int oldLen = field.getText().length();
+                            field.setText(formatted);
+                            int newLen = field.getText().length();
+                            int newPos = Math.max(0, Math.min(pos + (newLen - oldLen), newLen));
+                            field.setCaretPosition(newPos);
+                        }
                     } catch (NumberFormatException ignored) {
                     } finally {
                         updating = false;

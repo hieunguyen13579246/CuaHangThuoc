@@ -52,8 +52,8 @@ public class ImportCartItem {
     public boolean isNew() { return isNew; }
     public void setNew(boolean isNew) { this.isNew = isNew; }
 
-    /** Giá nhập = tổng tiền cho dòng này (KHÔNG nhân SL) */
+    /** Giá nhập = đơn giá, tổng tiền cho dòng này = đơn giá * SL */
     public BigDecimal getTongTienDong() {
-        return giaNhap != null ? giaNhap : BigDecimal.ZERO;
+        return giaNhap != null ? giaNhap.multiply(new BigDecimal(soLuong)) : BigDecimal.ZERO;
     }
 }

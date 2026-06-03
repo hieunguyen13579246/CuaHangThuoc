@@ -345,18 +345,22 @@ public class InventoryPanel extends JPanel {
             public void keyReleased(java.awt.event.KeyEvent e) {
                 int code = e.getKeyCode();
                 if (code == java.awt.event.KeyEvent.VK_LEFT || code == java.awt.event.KeyEvent.VK_RIGHT) return;
-                String text = textField.getText().replace(",", "").trim();
-                if (!text.isEmpty()) {
-                    try {
-                        long val = Long.parseLong(text);
-                        String formatted = String.format("%,d", val);
-                        if (!textField.getText().equals(formatted)) {
-                            textField.setText(formatted);
-                        }
-                    } catch (NumberFormatException ex) {}
-                }
+                formatText();
             }
         });
+    }
+
+    private void formatText() {
+        String text = txtGiaNhap.getText().replace(",", "").replace(".", "").trim();
+        if (!text.isEmpty()) {
+            try {
+                long val = Long.parseLong(text);
+                String formatted = String.format("%,d", val);
+                if (!txtGiaNhap.getText().equals(formatted)) {
+                    txtGiaNhap.setText(formatted);
+                }
+            } catch (NumberFormatException ex) {}
+        }
     }
 
     private JPanel createFormPanel() {
@@ -400,11 +404,11 @@ public class InventoryPanel extends JPanel {
             new javax.swing.text.DocumentFilter() {
                 @Override
                 public void insertString(FilterBypass fb, int offset, String text, javax.swing.text.AttributeSet attr) throws javax.swing.text.BadLocationException {
-                    if (text.matches("[0-9,]*")) super.insertString(fb, offset, text, attr);
+                    if (text.matches("[0-9,.]*")) super.insertString(fb, offset, text, attr);
                 }
                 @Override
                 public void replace(FilterBypass fb, int offset, int length, String text, javax.swing.text.AttributeSet attr) throws javax.swing.text.BadLocationException {
-                    if (text.matches("[0-9,]*")) super.replace(fb, offset, length, text, attr);
+                    if (text.matches("[0-9,.]*")) super.replace(fb, offset, length, text, attr);
                 }
             }
         );
@@ -852,7 +856,7 @@ public class InventoryPanel extends JPanel {
 
         int soLuong;
         try {
-            soLuong = Integer.parseInt(txtSoLuong.getText().trim().replace(",", ""));
+            soLuong = Integer.parseInt(txtSoLuong.getText().trim().replace(",", "").replace(".", ""));
             if (soLuong < 0) throw new NumberFormatException();
         } catch (NumberFormatException e) {
             showWarning("Số lượng phải là số nguyên ≥ 0!");
@@ -861,7 +865,7 @@ public class InventoryPanel extends JPanel {
 
         BigDecimal giaNhap;
         try {
-            giaNhap = new BigDecimal(txtGiaNhap.getText().trim().replace(",", ""));
+            giaNhap = new BigDecimal(txtGiaNhap.getText().trim().replace(",", "").replace(".", ""));
             if (giaNhap.signum() < 0) throw new NumberFormatException();
         } catch (NumberFormatException e) {
             showWarning("Giá nhập không hợp lệ!");
@@ -970,7 +974,7 @@ public class InventoryPanel extends JPanel {
         Object slObj = tableModel.getValueAt(row, 4);
         int tonKho = 0;
         try {
-            tonKho = (slObj instanceof Integer) ? (int) slObj : Integer.parseInt(slObj.toString().replace(",", ""));
+            tonKho = (slObj instanceof Integer) ? (int) slObj : Integer.parseInt(slObj.toString().replace(",", "").replace(".", ""));
         } catch (Exception ignored) {}
 
         if (tonKho <= 0) {

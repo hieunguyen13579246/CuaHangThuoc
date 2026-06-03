@@ -81,7 +81,7 @@ public class ImportPresenter {
 
         BigDecimal giaBan;
         try {
-            giaBan = new BigDecimal(view.getGiaBanText().replace(",", "").trim());
+            giaBan = new BigDecimal(view.getGiaBanText().replace(",", "").replace(".", "").trim());
             if (giaBan.signum() <= 0) throw new NumberFormatException();
         } catch (NumberFormatException e) {
             view.showWarning("Giá bán phải là số > 0!");
@@ -120,7 +120,7 @@ public class ImportPresenter {
 
         int soLuong;
         try {
-            soLuong = Integer.parseInt(view.getSoLuongText().replace(",", "").trim());
+            soLuong = Integer.parseInt(view.getSoLuongText().replace(",", "").replace(".", "").trim());
             if (soLuong <= 0) throw new NumberFormatException();
         } catch (NumberFormatException e) {
             view.showWarning("Số lượng phải là số nguyên > 0!");
@@ -129,7 +129,7 @@ public class ImportPresenter {
 
         BigDecimal giaNhap;
         try {
-            giaNhap = new BigDecimal(view.getGiaNhapText().replace(",", "").trim());
+            giaNhap = new BigDecimal(view.getGiaNhapText().replace(",", "").replace(".", "").trim());
             if (giaNhap.signum() <= 0) throw new NumberFormatException();
         } catch (NumberFormatException e) {
             view.showWarning("Giá nhập phải là số > 0!");
